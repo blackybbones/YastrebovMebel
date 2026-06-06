@@ -1,0 +1,37 @@
+﻿<Page x:Class="YastrebovMebel.AddEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:YastrebovMebel"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Добавление/Редактирование товара" FontFamily="Calibri">
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Width="520" HorizontalAlignment="Left">
+            <TextBlock Text="Наименование:"/>
+            <TextBox Text="{Binding Name}"/>
+            <TextBlock Text="Артикул:"/>
+            <TextBox Text="{Binding Article}"/>
+            <TextBlock Text="Категория:"/>
+            <ComboBox Name="CategoryBox" DisplayMemberPath="Name" SelectedValuePath="ID" SelectedValue="{Binding CategoryID}"/>
+            <TextBlock Text="Производитель:"/>
+            <ComboBox Name="ManufacturerBox" DisplayMemberPath="Name" SelectedValuePath="ID" SelectedValue="{Binding ManufacturerID}"/>
+            <TextBlock Text="Поставщик:"/>
+            <ComboBox Name="SupplierBox" DisplayMemberPath="Name" SelectedValuePath="ID" SelectedValue="{Binding SupplierID}"/>
+            <TextBlock Text="Цена:"/>
+            <TextBox Text="{Binding Cost}"/>
+            <TextBlock Text="Скидка (%):"/>
+            <TextBox Text="{Binding Discount}"/>
+            <TextBlock Text="Количество:"/>
+            <TextBox Text="{Binding Count}"/>
+            <TextBlock Text="Описание:"/>
+            <TextBox Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
+            <Image Name="ImageCurrent" Width="300" Height="200" Stretch="Uniform" Margin="0,10"
+                   Source="{Binding PhotoPath}"/>
+            <Button Content="Изменить фото" Background="#0000FF" Foreground="White" Click="ChangeButton_Click" Margin="0,5"/>
+            <Button Content="Сохранить" Background="#0000FF" Foreground="White" Click="SaveButton_Click" Margin="0,5"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
